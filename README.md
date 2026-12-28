@@ -15,6 +15,7 @@ npx serve .
 - 3D engine: [three.js](https://threejs.org) r160 (MIT), loaded from jsDelivr
 - Character bodies: MakeHuman base meshes (CC0)
 - Fonts: Teko, Hind and Baloo 2 from Google Fonts (OFL)
+- Station announcements: made with the Piper Hindi voice "priyamvada" (CC BY-NC-SA 4.0, non-commercial). Replace `voice.js` before any commercial use
 - Railway: station names, order and kilometres follow the Islampur–Patna MEMU timetable; distances are shortened and the scenery is imagined
 - The flyovers and underpasses are invented for the game
 - Streets and landmarks are redrawn by eye. Most small shops are invented, and the vehicle names are made up.
