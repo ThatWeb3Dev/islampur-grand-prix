@@ -29,7 +29,9 @@ const ROADS=[
  {n:'Bypass Flyover',hi:'इस्लामपुर बाईपास फ्लाईओवर',w:9.5,k:'rd',p:P('a 72,565 150,690 270,790 421,812 640,805 820,775 b 470,722 508,690')},
  {n:'College Underpass',hi:'कॉलेज अंडरपास रोड',w:8,k:'rd',p:P('b 650,262 650,60 774,50')},
  {n:'Purani Line Road',hi:'पुरानी लाइन रोड',w:7,k:'ln',p:P('m 72,260 150,250 250,205 330,180 455,145 500,125 540,90 600,30')},
- ...`a 700,152 690,250 690,340 700,362|a 745,150 750,215 755,310 820,330 820,440|a 880,123 925,180 935,215 755,222|a 487,520 540,535 570,550 640,550 660,455|a 492,448 640,450 740,465 820,440 900,440 945,465|a 705,470 705,580 700,662|a 770,470 770,560 780,666|a 466,640 325,640 300,520 290,492|a 383,460 383,580 310,585|a 225,300 235,380 240,505|a 160,535 190,620 210,690 330,672 466,640|a 445,438 447,335 355,330 365,385 445,390|a 503,262 590,262|b 528,488 595,498 610,470 650,420 690,380 780,335 795,290 840,222|b 540,552 610,570 690,570 700,530|b 850,316 822,400 800,490 795,540 790,630 895,660 1024,700|b 470,425 526,448|a 467,668 430,700 421,900 410,1150|m 490,484 490,520 560,520 560,484|m 560,520 560,570 470,590|c 390,376 378,325 385,255 420,265|c 385,320 440,330 495,350|c 420,470 380,460 360,480 340,370|c 660,325 700,340 740,280 790,290 770,350 710,370 720,400 650,395|m 320,300 330,380|m 750,20 880,75 1000,60|m 700,20 640,60 600,120`.split('|').map(s=>({n:'Gali',hi:'गली',w:5.5,k:'ln',p:P(s)}))];
+ ...`a 700,152 690,250 690,340 700,362|a 745,150 750,215 755,310 820,330 820,440|a 880,123 925,180 935,215 755,222|a 487,520 540,535 570,550 640,550 660,455|a 492,448 640,450 740,465 820,440 900,440 945,465|a 705,470 705,580 700,662|a 770,470 770,560 780,666|a 466,640 325,640 300,520 290,492|a 383,460 383,580 310,585|a 225,300 235,380 240,505|a 160,535 190,620 210,690 330,672 466,640|a 445,438 447,335 355,330 365,385 445,390|a 503,244 537,242 588,245 589,278|a 556,243 556,283 507,283|b 528,488 595,498 610,470 650,420 690,380 780,335 795,290 840,222|b 540,552 610,570 690,570 700,530|b 850,316 822,400 800,490 795,540 790,630 895,660 1024,700|b 470,425 526,448|a 467,668 430,700 421,900 410,1150|m 490,484 490,520 560,520 560,484|m 560,520 560,570 470,590|c 390,376 378,325 385,255 420,265|c 385,320 440,330 495,350|c 420,470 380,460 360,480 340,370|c 660,325 700,340 740,280 790,290 770,350 710,370 720,400 650,395|m 320,300 330,380|m 750,20 880,75 1000,60|m 700,20 640,60 600,120`.split('|').map(s=>({n:'Gali',hi:'गली',w:5.5,k:'ln',p:P(s)})),
+ {n:'Devi Sthan Road',hi:'देवी स्थान रोड',w:6,k:'ln',p:P('a 505,330 557,333 578,329 610,334 645,352 647,300')},
+ {n:'Hanumanganj Gali',hi:'हनुमानगंज गली',w:5.5,k:'ln',p:P('a 641,282 589,278 565,275 559,306 557,333 556,350 552,375 556,449')}];
 const RAIL=P('d 800,-120 790,0 c 650,0 638,90 620,300 603,480 590,570 583,768 d 733,900');
 const POND=P('b 450,472 485,475 500,545 480,578 452,585 434,580 432,528 443,522');
 /* water seen on the satellite view: town pond, the big Surya Mandir pond, the nala by Snatak Road, the college jheel */
@@ -48,15 +50,15 @@ const PLACES=[
  {id:'bharat',c:'w',b:'durga',n:'Shree Bharat Mata Asthan',hi:'श्री भारत माता स्थान',at:W('b',480,335),r:9,nudge:1,k:1},
  {id:'kali',c:'w',b:'kali',n:'Sri Kali Mandir',hi:'श्री काली मंदिर',at:W('a',504,-131),r:11,h:wst+.12},
  {id:'malah',c:'w',b:'malah',n:'Malah Bigha Masjid',hi:'मलहबिगहा मस्जिद',at:W('a',568,640),r:13,h:0},
- {id:'medina',c:'w',b:'masjid',n:'Medina Masjid',hi:'मदीना मस्जिद',at:W('b',600,535),r:10,nudge:1,col:0x4f9fc0},
- {id:'jama',c:'w',b:'masjid',n:'Jama Masjid',hi:'जामा मस्जिद',at:W('a',1295,835),r:12,nudge:1,col:0x3f9f72},
+ {id:'medina',c:'w',b:'masjid',n:'Medina Masjid',hi:'मदीना मस्जिद',at:W('a',1099,557),r:10,nudge:1,col:0x4f9fc0},
+ {id:'jama',c:'w',b:'masjid',n:'Jama Masjid',hi:'जामा मस्जिद',at:W('a',1283,843),r:12,nudge:1,col:0x3f9f72},
  {id:'surya',c:'w',b:'surya',n:'Surya Mandir (Choti Aungari)',hi:'सूर्य मंदिर · छोटी औंगारी',at:W('a',1598,1028),r:12,h:est},
  {id:'station',c:'l',b:'station',n:'Islampur Railway Station',hi:'इसलामपुर रेलवे स्टेशन',at:W('a',1799,872),r:22,h:wst+.08},
  {id:'college',c:'g',b:'college',n:'Snatak College',hi:'स्नातक महाविद्यालय',at:W('a',1470,268),r:20,nudge:1},
  {id:'block',c:'g',b:'hall',n:'Islampur Block Office',hi:'प्रखंड कार्यालय इस्लामपुर',at:W('a',567,-207),r:13,h:wst+.35,col:0xe3d3a8,b2:0x9c5b48},
  {id:'school',c:'g',b:'hall',n:'Subhash High School',hi:'नेताजी श्री सुभाष उच्च विद्यालय',at:W('a',452,-92),r:13,h:est,col:0xe8c98e,b2:0xa8503a},
- {id:'post',c:'g',b:'hall',n:'Post Office',hi:'डाकघर इस्लामपुर',at:W('a',513,-5),r:7,h:wst,col:0xd8b9a0,b2:0xb3302c},
- {id:'joseph',c:'g',b:'hall',n:'St. Joseph’s School',hi:'सेंट जोसेफ स्कूल',at:W('a',562,112),r:9,nudge:1,col:0xc9d8e2,b2:0x35558c},
+ {id:'post',c:'g',b:'hall',n:'Post Office',hi:'डाकघर इस्लामपुर',at:W('a',515,-20),r:7,h:wst,col:0xd8b9a0,b2:0xb3302c},
+ {id:'joseph',c:'g',b:'hall',n:'St. Joseph’s School',hi:'सेंट जोसेफ स्कूल',at:W('a',563,81),r:9,nudge:1,col:0xc9d8e2,b2:0x35558c},
  {id:'testy',c:'s',b:'shop',n:'Testy Treat Restaurant',hi:'फ़ैमिली रेस्टोरेंट',at:W('a',474,103),r:7,h:est,col:0xd98b4a,s:['#8d1f1a','#ffe28a']},
  {id:'medical',c:'s',b:'shop',n:'Medical Hall',hi:'मेडिकल हॉल',at:W('a',481,398),r:7,h:est,col:0xe6e2dc,s:['#4a3a8c','#fff'],fl:4},
  {id:'cake',c:'s',b:'shop',n:'Monginis Cake Shop',hi:'केक शॉप',at:W('a',469,489),r:6,h:est,col:0xd9b48c,s:['#c22b25','#fff'],nohi:1},
@@ -68,7 +70,21 @@ const PLACES=[
  {id:'tractor',c:'s',b:'shop',n:'Mahindra Tractors, Kisan Agro',hi:'ट्रैक्टर शोरूम',at:W('a',906,662),r:9,h:0,col:0xc9cdd1,s:['#b92a25','#fff'],fl:1,w:16},
  {id:'aditya',c:'s',b:'shop',n:'Aditya Vision',hi:'आदित्य विज़न',at:W('a',118,532),r:9,h:.33,nudge:1,col:0xd2d6da,s:['#1c56a5','#fff'],fl:3,w:14},
  {id:'sweets',c:'s',b:'shop',n:'Manmohak Sweets',hi:'मनमोहक स्वीट्स',at:W('a',497,-155),r:6,h:wst+.2,col:0x8d3a30,s:['#e9e4dc','#b3201c'],fl:1,w:9},
- {id:'bedi',c:'s',b:'shop',n:'Bedi Lal Sweet',hi:'बेदी लाल स्वीट',at:W('a',708,250),r:7,nudge:1,col:0xe3a76a,s:['#8a1d3a','#ffe28a']},
+ {id:'bedi',c:'s',b:'shop',n:'Bedi Lal Sweet',hi:'बेदी लाल स्वीट',at:W('a',588,399),r:7,nudge:1,col:0xe3a76a,s:['#8a1d3a','#ffe28a']},
+ {id:'nagar',c:'g',b:'hall',n:'Nagar Panchayat Office',hi:'नगर पंचायत कार्यालय',at:W('a',948,386),r:9,nudge:1,col:0xe6d9b4,b2:0x2f6f5a},
+ {id:'urdu',c:'g',b:'hall',n:'Upgrade Urdu Middle School',hi:'अपग्रेड उर्दू मिडिल स्कूल',at:W('a',833,644),r:8.5,nudge:1,col:0xe3c79a,b2:0x3b7a52},
+ {id:'cold',c:'g',b:'hall',n:'Cold Storage',hi:'कोल्ड स्टोरेज',at:W('a',800,634),r:8.5,nudge:1,col:0xc9ced1,b2:0x4a6f94},
+ {id:'dargah',c:'w',b:'masjid',n:'Dargah Hazrat Daryai Peer',hi:'दरगाह हज़रत दरयाई पीर',at:W('a',522,478),r:7,nudge:1,col:0x3f9f72},
+ {id:'mahavir',c:'w',b:'durga',n:'Shri Sarvajanik Mahavir Sthan',hi:'श्री सार्वजनिक महावीर स्थान',at:W('a',644,503),r:8,nudge:1},
+ {id:'jethu',c:'w',b:'durga',n:'Hanuman Mandir, Jethu Kuwan',hi:'हनुमान मंदिर · जेठू कुआँ',at:W('a',678,200),r:8,nudge:1},
+ {id:'devi',c:'w',b:'durga',n:'Devi Asthan, Murgiachak',hi:'देवी स्थान',at:W('a',1463,379),r:9,nudge:1},
+ {id:'shiv',c:'w',b:'durga',n:'Shiv Mandir',hi:'शिव मंदिर',at:W('a',2025,785),r:9,nudge:1},
+ {id:'malik',c:'w',b:'durga',n:'Malik Sarai Hanuman Mandir',hi:'मलिक सराय हनुमान मंदिर',at:W('a',572,-390),r:9,nudge:1},
+ {id:'pumpn',c:'g',b:'pump',n:'Bharat Petroleum, Patna Road',hi:'भारत पेट्रोलियम',at:W('a',770,-810),r:13,nudge:1},
+ {id:'pumpw',c:'g',b:'pump',n:'Bharat Petroleum, Bardih',hi:'भारत पेट्रोलियम · बरडीह',at:W('a',-433,-263),r:13,nudge:1},
+ {id:'honda',c:'s',b:'shop',n:'RK Brothers Honda Showroom',hi:'आर.के. ब्रदर्स होंडा',at:W('a',3,556),r:9,nudge:1,col:0xd9dcde,s:['#c4241f','#fff'],fl:2,w:14},
+ {id:'vatika',c:'g',b:'hall',n:'Vrindavan Vatika',hi:'वृंदावन वाटिका',at:W('a',40,548),r:9,nudge:1,col:0xeadfc8,b2:0x9a3f5c},
+ {id:'a2',c:'s',b:'shop',n:'A2 Mega Mart',hi:'ए2 मेगा मार्ट',at:W('a',512,79),r:9,nudge:1,col:0xdedad2,s:['#d8641c','#fff'],fl:3,w:13},
  {id:'pond',c:'l',n:'TCI Road Pond',hi:'टीसीआई रोड तालाब',at:W('b',462,530),r:45}];
 const TRACKS=[
  {id:'loop',n:'Patel Nagar Loop',hi:'पटेल नगर',d:'Main Road, Rajgir Road, the pond on TCI Road, then Snatak Road back to the bazar.',closed:1,laps:3,w:10,
@@ -115,3 +131,7 @@ const townAt=(x,z)=>{let m=0;for(const t of TOWN){const d=Math.hypot(x-t[0],z-t[
 
 /* race start points, shown on the map and on the road */
 TRACKS.forEach((t,i)=>{const q=t.path.at(t.closed?4:40);PLACES.push({id:'race-'+t.id,c:'r',n:'Race: '+t.n,hi:t.hi+' रेस',at:[q.x,q.z],r:7,race:i})});
+
+/* what a street is called at a given spot: the highway changes name at KB Chowk, and a gali goes by its mohalla */
+const SNC={};function mohalla(x,z,lim=330){let b=lim,m=null;for(const q of MOH){const d=Math.hypot(q.at[0]-x,q.at[1]-z);if(d<b)b=d,m=q}return m}
+function streetName(r,x,z){const m=mohalla(x,z),k=r.n+(r.n=='Main Road'?z<24?'N':'S':'')+(m?m.n:'');return SNC[k]||(SNC[k]=(()=>{if(r.n=='Gali')return m?{n:m.n+' Gali',hi:m.hi+' गली'}:{n:'Gali',hi:'गली'};const q=r.n=='Main Road'?z<24?{n:'Patna Road',hi:'पटना रोड · NH 119D'}:{n:'Rajgir Main Road',hi:'राजगीर मेन रोड'}:{n:r.n,hi:r.hi};if(m&&!q.n.includes(m.n))q.a=m.n;return q})())}

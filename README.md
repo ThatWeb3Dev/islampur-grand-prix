@@ -19,3 +19,5 @@ npx serve .
 - Railway: station names, order and kilometres follow the Islampur–Patna MEMU timetable; distances are shortened and the scenery is imagined
 - The flyovers and underpasses are invented for the game
 - Streets and landmarks are redrawn by eye. Most small shops are invented, and the vehicle names are made up.
+
+Shop, office, street and mohalla names and their rough positions (`real.js`, `RSHOP`) follow Google Maps listings, December 2026. Shopfront designs are imagined, and no shop is a partner of this game.

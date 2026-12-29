@@ -18,9 +18,10 @@ const flag=(K,x,y,z,h,col,w=1.5)=>{K.box(x,y,z,.07,h,.07,FL(),IRON);for(const s 
 
 /* shopfront awning: tin or tarpaulin on bamboo */
 function awning(K,x,w,y,z,d){const tin=R()<.62,col=tin?C(pick([0xffffff,0xd7dcd8,0xcab9a4])):C(pick([0x3c6ea8,0x2f7a68,0xc9973a,0x5f6b78]));tilted(K,x-w/2,x+w/2,y-.55,z+d,y,z,tin?TIN():TRP(),col);for(const a of[-1,1])K.box(x+a*(w/2-.12),0,z+d-.12,.09,y-.55,.09,FL(),R()<.6?BAM:IRON)}
-function house(B,x,z,h,w,d,fl,shop,near,lite){
+const RQ=[];/* boards of real shops, drawn from their own atlas */
+function house(B,x,z,h,w,d,fl,shop,near,lite,rs){
  const K=new Kit(B,x,z,h),raw=R()<(near?.14:.3),col=pick(HOUSE).clone().offsetHSL(rr(-.01,.01),rr(-.1,.02),rr(-.05,.03)),trim=raw?CONC:R()<.5?pick(HOUSE).clone().multiplyScalar(.72):col.clone().multiplyScalar(.72);
- WALL=R2()<.24?'peel':'plaster';K.st=SKEY[Math.floor(R2()*SKEY.length)];const H=3.15,top=fl*H,W0=raw?BRF():PL(),wc=raw?WHITE:col,bays=Math.max(2,Math.round(w/3.2)),bw=w/bays,st=Math.floor(R()*4),bal=near?R()<.72:R()<.18;K.wc=wc;
+ WALL=R2()<.24?'peel':'plaster';K.st=SKEY[Math.floor(R2()*SKEY.length)];if(rs)K.st={N:'B',D:'M',O:'P'}[rs.k]||rs.k;const H=3.15,top=fl*H,W0=raw?BRF():PL(),wc=raw?WHITE:col,bays=Math.max(2,Math.round(w/3.2)),bw=w/bays,st=Math.floor(R()*4),bal=near?R()<.72:R()<.18;K.wc=wc;
  for(let f=0;f<fl;f++)for(let b=0;b<bays;b++){const bx=-w/2+bw*(b+.5);let t,c=wc;
   if(f==0&&shop){t=cellUV(Math.floor(R()*8),2);c=WHITE}else if(f==0)t=b==(bays>>1)?cellUV(2+Math.floor(R()*3),3):raw?W0:cellUV(st+(R()<.5?4:0),R()<.35?1:0);
   else t=raw&&R()<.6?W0:cellUV(R()<.35?(R()<.5?2:6):st+(R()<.5?4:0),R()<.4?1:0);K.face(0,bx,f*H,d/2,bw,H,t,c)}
@@ -32,8 +33,9 @@ function house(B,x,z,h,w,d,fl,shop,near,lite){
    for(const a of[-1,1])if(R()<.6)K.box(a*(w/2-.13),f*H,d/2+dp-.14,.24,H-.2,.24,PL(),trim);
    if(R()<.3)for(let i=0;i<3;i++)K.face(0,-w/4+i*w/6,f*H+.35,d/2+dp+.03,w/9,rr(.6,1.1),TRP(),pick(SEA))}}
  K.box(0,top,(bal?.5:0),w+.12,.24,d+(bal?1:.3),FL(),trim,1);const ph=.9,pt=bare?BR():PL(),pc=bare?WHITE:col;for(const q of lite?[]:[[0,d/2-.1,w,.2],[0,-d/2+.1,w,.2],[w/2-.1,0,.2,d],[-w/2+.1,0,.2,d]])K.box(q[0],top+.24,q[1],q[2],ph,q[3],q[1]>0&&!raw?PL():pt,q[1]>0&&!raw?col:pc);K.box(0,top+.24,0,w-.4,.05,d-.4,CON(),WHITE);
+ if(rs){const sw=Math.min(w-.25,6.8),sh=sw/4,Z=d/2+(bal&&fl>1?1.44:.44);K.box(0,H-.04,Z-.1,sw+.16,sh+.1,.12,FL(),IRON);RQ.push([K,0,H+.01,Z,sw,sh,rs.i,0])}
  if(shop){if(R()<.86)awning(K,0,w-.1,rr(2.75,3.05),d/2+(bal&&fl>1?.1:0),rr(2,2.7));
-  const n=w>9.5&&R()<.5?2:1;for(let j=0;j<n;j++){const i0=Math.floor(R()*SIGNS.length),i=j?[0,9,2,19,3,18][i0%6]:STYPE[K.st][i0%STYPE[K.st].length],sw=Math.min(w/n-.3,5.4),sh=sw/4,X=n>1?(j-.5)*w/2:rr(-.5,.5),Z=d/2+(bal&&fl>1?1.42:.42);K.box(X,H-.02,Z-.08,sw+.12,sh+.08,.1,FL(),IRON);K.face(0,X,H+.02,Z,sw,sh,uv((i%4)*512,1024+Math.floor(i/4)*128,512,128),WHITE)}
+  const n=rs?0:w>9.5&&R()<.5?2:1;for(let j=0;j<n;j++){const i0=Math.floor(R()*SIGNS.length),i=j?[0,9,2,19,3,18][i0%6]:STYPE[K.st][i0%STYPE[K.st].length],sw=Math.min(w/n-.3,5.4),sh=sw/4,X=n>1?(j-.5)*w/2:rr(-.5,.5),Z=d/2+(bal&&fl>1?1.42:.42);K.box(X,H-.02,Z-.08,sw+.12,sh+.08,.1,FL(),IRON);K.face(0,X,H+.02,Z,sw,sh,uv((i%4)*512,1024+Math.floor(i/4)*128,512,128),WHITE)}
   K.box(0,0,d/2+.45,w,.22,.9,CON(),WHITE)}
  if(R()<.4&&w>7)K.box(-w/2+1.7,top+.24,-d/2+1.9,2.7,2.4,2.9,pt,pc);
  if(R()<(lite?.25:.75)){const tx=w/2-1.5,tz=-d/2+1.6;K.box(tx,top+.24,tz,1.5,.7,1.5,BR(),WHITE);K.lathe(tx,tz,[[.66,top+.94],[.7,top+1.2],[.66,top+1.3],[.7,top+1.75],[.66,top+1.85],[.68,top+2.15],[.3,top+2.5],[0,top+2.55]],10,FL(),R()<.7?TANK:C(pick([0x3f78ad,0xd8d6cf])))}
@@ -128,6 +130,10 @@ const LM={
   plate(K,0,5.72,Z+.88,12.4,1.1,txt([['स्नातक महाविद्यालय इस्लामपुर, नालन्दा',.52,.6,'#f6f3ee']],'#857b72',12.4,1.1,{px:1024}));boxHit(K,0,Z,6.1,.8);for(const a of[-1,1]){K.box(a*13,0,Z,14,2,.3,PL(),cr);boxHit(K,a*13,Z,7,.3)}},
  hall(B,p){const K=new Kit(B,...p.at,p.h),L=p.r*1.8,D=p.r*.72,c=C(p.col),b=C(p.b2),n=Math.max(3,Math.round(L/3.3)),bw=L/n,fl=p.r>8?2:1;for(let f=0;f<fl;f++){for(let i=0;i<n;i++){K.face(0,-L/2+bw*(i+.5),f*3.6,D/2,bw,3.6,cellUV(i==n>>1&&!f?2:i%2?1:3,0),c);K.box(-L/2+bw*i,f*3.6,D/2+1.6,.35,3.5,.35,PL(),b)}K.box(L/2,f*3.6,D/2+1.6,.35,3.5,.35,PL(),b);for(const s of[1,3])K.face(s,s==1?L/2:-L/2,f*3.6,0,D,3.6,PL(),c);K.face(2,0,f*3.6,-D/2,L,3.6,PL(),c);K.box(0,f*3.6+3.45,.9,L+.8,.28,D+2.6,FL(),b,1);if(f)for(let i=0;i<n;i++)K.face(0,-L/2+bw*(i+.5),3.75,D/2+1.75,bw,.9,JAL(),c)}K.box(0,fl*3.6+.1,D/2+1.9,Math.min(L,11),1.5,.25,PL(),b);const w=Math.min(L,11)-.4;plate(K,0,fl*3.6+.2,D/2+2.05,w,1.3,txt([[p.hi,.36,.46,'#fff'],[p.n,.78,.26,'#ffe9b8','600']],'#'+b.getHexString(),w,1.3,{px:1024}));
   if(p.id=='school'||p.id=='block'||p.id=='joseph'){K.box(L/2-2,0,D/2+6,.1,9,.1,FL(),IRON);[0xf08a2a,0xf4f4f0,0x2c8a4a].forEach((q,i)=>{for(const s of[0,2])K.face(s,L/2-1,8.4-i*.5,D/2+6+(s?-.02:.02),1.9,.5,TRP(),C(q))})}if(p.id=='block')bigTrees.push([...K.w(-L/2-3,0,D/2+3),1.3],[...K.w(L/2+4,0,D/2+2),1.4]);box(p.at[0],p.at[1],L/2,D/2+1,p.h)},
+ /* petrol pump: canopy on two pillars, two machines, a small office and a price board */
+ pump(B,p){const K=new Kit(B,...p.at,p.h),w=C(0xf0efe9),y=C(0xf2c21c),b=C(0x1f4f9e),g=C(0x8d9296);K.box(0,0,2,17,.14,13,CON(),C(0xb9b4aa));for(const x of[-4.6,4.6]){K.box(x,0,2.5,.55,5,.55,FL(),w);pillarHit(K,x,2.5,.5);K.box(x,.14,2.5,1.5,.18,3.6,CON(),C(0xd8d4c8));for(const z of[1.2,3.8]){K.box(x,.3,z,.75,1.65,.5,FL(),z<2?b:y);K.box(x,1.95,z,.8,.32,.55,FL(),w);for(const f of[1,3])K.face(f,x+(f==1?.385:-.385),1.15,z,.36,.5,GLO(),C(0xcfe6d8));K.box(x+.42,.7,z+.2,.06,.9,.06,FL(),C(0x1c1c1e));pillarHit(K,x,z,.5)}}
+  K.box(0,5,2.5,14,.75,8.6,FL(),y);K.box(0,5.75,2.5,14.2,.16,8.8,FL(),b);for(let i=-2;i<3;i++)K.box(i*2.5,4.94,2.5,.9,.07,.5,GLO(),C(0xfff4d8));plate(K,0,5.02,6.83,8,.72,txt([[p.hi.split(' · ')[0],.54,.66,'#1f4f9e']],'#f2c21c',8,.72,{px:1024}));plate(K,0,5.02,-1.83,8,.72,txt([['BHARAT PETROLEUM',.54,.6,'#1f4f9e']],'#f2c21c',8,.72,{px:1024}),Math.PI);
+  K.box(0,0,-6.2,8,3.3,4,PL(),w);K.face(0,-1.8,.1,-4.18,1.2,2.2,cellUV(2,3),w);K.face(0,1.5,1,-4.18,2.6,1.4,cellUV(1,0),w);K.box(0,3.3,-6,8.6,.22,4.8,FL(),b);boxHit(K,0,-6.2,4,2);K.box(-8,0,7,.22,5.4,.22,MET(),g);K.box(-8,3,7,1.7,2.4,.2,FL(),b);pillarHit(K,-8,7,.4);for(const e of[0,Math.PI])plate(K,-8,3.05,e?6.88:7.12,1.6,2.3,txt([['पेट्रोल',.16,.13,'#ffe28a'],['PETROL',.33,.1,'#fff'],['डीज़ल',.6,.13,'#ffe28a'],['DIESEL',.77,.1,'#fff']],'#1f4f9e',1.6,2.3,{px:256}),e)},
  shop(B,p){shop(B,p)},
  station(B,p){const K=new Kit(B,...p.at,p.h),rd=C(0xb5502f),cr=C(0xe0b48a),L=50;
   // long low red building, road side
